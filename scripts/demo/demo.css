@@ -1,0 +1,15 @@
+/* Quraning – Leiste der Demo-Version (nur in der statischen Vorführ-Version) */
+.demo-leiste {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .9rem;
+  padding: .45rem 1rem; background: var(--gold-hell); color: var(--text); border-bottom: 1px solid var(--linie);
+  font-size: .9rem; line-height: 1.35;
+}
+.demo-leiste p { margin: 0; }
+.demo-rollen { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.demo-rollen span { color: var(--text-weich); }
+.demo-rollen button {
+  font: inherit; font-weight: 600; min-height: 36px; padding: .25rem .8rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--feld-rand); background: var(--flaeche); color: var(--text);
+}
+.demo-rollen button[aria-pressed="true"] { background: var(--haupt); border-color: var(--haupt); color: var(--knopf-text); }
+.demo-rollen button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }

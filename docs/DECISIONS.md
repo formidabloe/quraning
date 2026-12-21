@@ -241,3 +241,16 @@ regelmäßig stattfindet und wer wiederholt fehlt. Ein Bericht per E-Mail folgt 
 - Arabische Sure-Namen in der Liste in dunklerem Gold (`--fortschritt`): Kontrast vorher 3,7:1, jetzt über 4,5:1.
 - Bewusst geblieben: Emojis bei Abzeichen und Festtagen (verspielt, gewollt).
 **Grund:** Emojis sahen je nach Gerät anders aus und passten nicht zu den überarbeiteten Seiten.
+
+## E-023 Vorführ-Version (Demo) mit Beispieldaten
+**Datum:** 2026-12-21 · **Status:** umgesetzt (öffentliche Demo mit Freigabe)
+
+- `npm run demo:bauen` erzeugt eine statische Kopie der Oberfläche (`demo-build/`), z. B. für GitHub Pages.
+- Die echte App läuft dabei kurz mit leerer Temp-Datenbank und erfundenen Beispieldaten (`@example.com`).
+  Ihre Antworten werden je Rolle gespeichert; `demo.js` beantwortet im Browser die Anfragen an `/api` daraus.
+  Kein Server, nichts wird verschickt oder gespeichert. Zeitangaben rücken mit, damit der nächste Termin immer bald ist.
+- Rollen oben in einer Leiste: Lehrerin (auch Admin) und Schüler. Anmelden geht nur mit den Beispielkonten.
+- Geht nicht: Online-Unterricht mit Video, Push-Nachrichten, neue Konten. Änderungen gelten bis zum Neuladen.
+- Kein Gastmodus der App (E-001 gilt weiter): Die Demo ist ein eigener Build ohne echte Daten.
+**Grund:** Die App soll vorgezeigt werden, bevor sie mit echten Nutzern online geht.
+

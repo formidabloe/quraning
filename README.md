@@ -4,6 +4,9 @@ Web-App zum Quranlernen mit Lehrer: Online-Unterricht mit Video, automatische An
 Hifz-Fortschritt, Erinnerungen, Quran auf Arabisch und Deutsch, Quran-Player, islamischer Kalender.
 Läuft im Browser und lässt sich auf dem Handy wie eine App installieren. Alle Funktionen setzen ein Konto voraus.
 
+**Demo zum Ausprobieren:** https://formidabloe.github.io/quraning/ – mit erfundenen Beispieldaten, oben als Lehrerin
+oder Schüler ansehen. Online-Unterricht mit Video und Push-Nachrichten gehen nur in der echten App.
+
 ## Was die App kann
 
 **Für alle mit Konto (Lernende, Schüler, Lehrer)**
@@ -49,6 +52,9 @@ npm start
 Dann im Browser `http://localhost:3000` öffnen. In der Entwicklung ist die Lehrer-Registrierung offen.
 
 Tests: `npm test` (Daten, Funktionen, Sicherheit). Browser-Test: `npm run test:e2e` (braucht Playwright).
+
+Demo zum Vorzeigen: `npm run demo:bauen` erzeugt `demo-build/` – eine statische Version mit erfundenen Beispieldaten,
+ohne Server (siehe `docs/DECISIONS.md`, E-023).
 Details in [docs/TESTING.md](docs/TESTING.md).
 
 ### Deutsche Übersetzung (Bubenheim & Elyas) – schon dabei

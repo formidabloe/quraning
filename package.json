@@ -14,7 +14,8 @@
     "test:daten": "node --disable-warning=ExperimentalWarning scripts/daten-test.js",
     "test:wiederholung": "node scripts/wiederholung-test.js",
     "test:sicherheit": "node --disable-warning=ExperimentalWarning scripts/sicherheit-test.js",
-    "test:e2e": "node --disable-warning=ExperimentalWarning scripts/e2e.js"
+    "test:e2e": "node --disable-warning=ExperimentalWarning scripts/e2e.js",
+    "demo:bauen": "node --disable-warning=ExperimentalWarning scripts/demo-bauen.js"
   },
   "dependencies": {
     "@fontsource/amiri": "^5.3.1",
