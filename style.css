@@ -1,0 +1,750 @@
+@font-face { font-family: 'Amiri'; src: url('schrift-amiri/amiri-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Amiri'; src: url('schrift-amiri/amiri-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face {
+  font-family: 'Amiri Quran';
+  src: url('schrift/amiri-quran-arabic-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+/* ---------- Farbwelten im Stil illuminierter Handschriften ----------
+   Lapis & Gold (Standard), Smaragd, Isfahan, Nacht. Gewählt über <html data-thema="…">. */
+:root, [data-thema="lapis"] {
+  --haupt: #1d3b72; --haupt-dunkel: #122650; --haupt-hell: #e6ebf5; --akzent: #a63d2a;
+  --knopf-text: #fffaf0;
+  --verlauf: linear-gradient(180deg, #1d3b72, #0c1a3d);
+  --verlauf-text: linear-gradient(90deg, #a87a22, #d9b45a 50%, #a87a22);
+  --knopf-verlauf: linear-gradient(180deg, #1d3b72, #122650);
+  --himmel: linear-gradient(160deg, #0c1a3d 0%, #1d3b72 60%, #2a4f8f 100%);
+  --gut: #2f6b3f; --gut-hell: #e3efdc; --gut-verlauf: linear-gradient(90deg, #2f6b3f, #a87a22);
+  --gold: #a87a22; --gold-hell: #f6ecd2; --gold-leucht: #d9b45a;
+  --text: #2b2418; --text-weich: #43392a; --grau: #6e604a;
+  --linie: #e2d2ac; --feld-rand: #d6c39a;
+  --flaeche: #fffaf0; --flaeche-2: #f6eddb; --hinter: #f3e9d4;
+  --hinter-verlauf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23a87a22' stroke-width='1' opacity='0.13'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49M32 0v3M32 61v3M0 32h3M61 32h3'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate%2845 0 0%29'/%3E%3Crect x='58' y='-6' width='12' height='12' transform='rotate%2845 64 0%29'/%3E%3Crect x='-6' y='58' width='12' height='12' transform='rotate%2845 0 64%29'/%3E%3Crect x='58' y='58' width='12' height='12' transform='rotate%2845 64 64%29'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px, radial-gradient(ellipse at top, #fffaf0 0%, #f3e9d4 70%) fixed;
+  --muster-hell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d9b45a' stroke-width='1' opacity='0.22'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49M32 0v3M32 61v3M0 32h3M61 32h3'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate%2845 0 0%29'/%3E%3Crect x='58' y='-6' width='12' height='12' transform='rotate%2845 64 0%29'/%3E%3Crect x='-6' y='58' width='12' height='12' transform='rotate%2845 0 64%29'/%3E%3Crect x='58' y='58' width='12' height='12' transform='rotate%2845 64 64%29'/%3E%3C/g%3E%3C/svg%3E");
+  --borte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cg fill='%23d9b45a'%3E%3Cpath d='M12 0L17 5L12 10L7 5Z'/%3E%3Ccircle cx='0' cy='5' r='1.6'/%3E%3Ccircle cx='24' cy='5' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --borte-dunkel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cg fill='%23a87a22'%3E%3Cpath d='M12 0L17 5L12 10L7 5Z'/%3E%3Ccircle cx='0' cy='5' r='1.6'/%3E%3Ccircle cx='24' cy='5' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --vers-stern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f6ecd2' stroke='%23a87a22' stroke-width='1.6'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate%2845 20 20%29'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='10.5' fill='%23f6ecd2' stroke='%23a87a22' stroke-width='1'/%3E%3C/svg%3E");
+  --rot: #a63d2a; --rot-hell: #f6e1da;
+  --orange: #9a5a12; --orange-hell: #f8ead2;
+  --blau: #1d3b72; --blau-hell: #e2e8f4;
+  --video: #0c1a3d;
+  --radius: 14px;
+  --schatten: 0 1px 2px rgba(60,40,10,.06), 0 6px 18px rgba(60,40,10,.07);
+  --schatten-hoch: 0 12px 30px rgba(40,25,5,.16);
+  color-scheme: light;
+}
+[data-thema="smaragd"] {
+  --haupt: #0f5a46; --haupt-dunkel: #093d30; --haupt-hell: #e1efe8; --akzent: #9c3b26;
+  --knopf-text: #fffaf0;
+  --verlauf: linear-gradient(180deg, #0f5a46, #062e24);
+  --verlauf-text: linear-gradient(90deg, #9a7420, #d8b45c 50%, #9a7420);
+  --knopf-verlauf: linear-gradient(180deg, #0f5a46, #093d30);
+  --himmel: linear-gradient(160deg, #062e24 0%, #0f5a46 60%, #17765d 100%);
+  --gut: #2c6e3c; --gut-hell: #e2efdb; --gut-verlauf: linear-gradient(90deg, #2c6e3c, #9a7420);
+  --gold: #9a7420; --gold-hell: #f5ecd3; --gold-leucht: #d8b45c;
+  --text: #1f261c; --text-weich: #36402f; --grau: #63684f;
+  --linie: #dcd2ad; --feld-rand: #cfc39a;
+  --flaeche: #fffbf1; --flaeche-2: #f4efdc; --hinter: #f1ead6;
+  --hinter-verlauf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239a7420' stroke-width='1' opacity='0.13'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49M32 0v3M32 61v3M0 32h3M61 32h3'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate%2845 0 0%29'/%3E%3Crect x='58' y='-6' width='12' height='12' transform='rotate%2845 64 0%29'/%3E%3Crect x='-6' y='58' width='12' height='12' transform='rotate%2845 0 64%29'/%3E%3Crect x='58' y='58' width='12' height='12' transform='rotate%2845 64 64%29'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px, radial-gradient(ellipse at top, #fffbf1 0%, #f1ead6 70%) fixed;
+  --muster-hell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d8b45c' stroke-width='1' opacity='0.22'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49M32 0v3M32 61v3M0 32h3M61 32h3'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate%2845 0 0%29'/%3E%3Crect x='58' y='-6' width='12' height='12' transform='rotate%2845 64 0%29'/%3E%3Crect x='-6' y='58' width='12' height='12' transform='rotate%2845 0 64%29'/%3E%3Crect x='58' y='58' width='12' height='12' transform='rotate%2845 64 64%29'/%3E%3C/g%3E%3C/svg%3E");
+  --borte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cg fill='%23d8b45c'%3E%3Cpath d='M12 0L17 5L12 10L7 5Z'/%3E%3Ccircle cx='0' cy='5' r='1.6'/%3E%3Ccircle cx='24' cy='5' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --borte-dunkel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cg fill='%239a7420'%3E%3Cpath d='M12 0L17 5L12 10L7 5Z'/%3E%3Ccircle cx='0' cy='5' r='1.6'/%3E%3Ccircle cx='24' cy='5' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --vers-stern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f5ecd3' stroke='%239a7420' stroke-width='1.6'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate%2845 20 20%29'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='10.5' fill='%23f5ecd3' stroke='%239a7420' stroke-width='1'/%3E%3C/svg%3E");
+  --rot: #a63d2a; --rot-hell: #f6e1da;
+  --orange: #9a5a12; --orange-hell: #f8ead2;
+  --blau: #1d3b72; --blau-hell: #e2e8f4;
+  --video: #062e24;
+  --radius: 14px;
+  --schatten: 0 1px 2px rgba(60,40,10,.06), 0 6px 18px rgba(60,40,10,.07);
+  --schatten-hoch: 0 12px 30px rgba(40,25,5,.16);
+  color-scheme: light;
+}
+[data-thema="isfahan"] {
+  --haupt: #1f4e9c; --haupt-dunkel: #163a78; --haupt-hell: #e4eefa; --akzent: #c2553a;
+  --knopf-text: #fffaf0;
+  --verlauf: linear-gradient(180deg, #1f4e9c, #0f2a5c);
+  --verlauf-text: linear-gradient(90deg, #16858a, #5cc8c9 50%, #16858a);
+  --knopf-verlauf: linear-gradient(180deg, #1f4e9c, #163a78);
+  --himmel: linear-gradient(160deg, #0f2a5c 0%, #1f4e9c 60%, #1a8f96 100%);
+  --gut: #25795a; --gut-hell: #dff2ea; --gut-verlauf: linear-gradient(90deg, #25795a, #16858a);
+  --gold: #16858a; --gold-hell: #e3f5f4; --gold-leucht: #5cc8c9;
+  --text: #1b2433; --text-weich: #334058; --grau: #5d6a7c;
+  --linie: #cfe0ea; --feld-rand: #b7cfdd;
+  --flaeche: #fbfdff; --flaeche-2: #edf5fa; --hinter: #eef4f8;
+  --hinter-verlauf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2316858a' stroke-width='1' opacity='0.13'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49M32 0v3M32 61v3M0 32h3M61 32h3'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate%2845 0 0%29'/%3E%3Crect x='58' y='-6' width='12' height='12' transform='rotate%2845 64 0%29'/%3E%3Crect x='-6' y='58' width='12' height='12' transform='rotate%2845 0 64%29'/%3E%3Crect x='58' y='58' width='12' height='12' transform='rotate%2845 64 64%29'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px, radial-gradient(ellipse at top, #fbfdff 0%, #eef4f8 70%) fixed;
+  --muster-hell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%235cc8c9' stroke-width='1' opacity='0.22'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49M32 0v3M32 61v3M0 32h3M61 32h3'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate%2845 0 0%29'/%3E%3Crect x='58' y='-6' width='12' height='12' transform='rotate%2845 64 0%29'/%3E%3Crect x='-6' y='58' width='12' height='12' transform='rotate%2845 0 64%29'/%3E%3Crect x='58' y='58' width='12' height='12' transform='rotate%2845 64 64%29'/%3E%3C/g%3E%3C/svg%3E");
+  --borte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cg fill='%235cc8c9'%3E%3Cpath d='M12 0L17 5L12 10L7 5Z'/%3E%3Ccircle cx='0' cy='5' r='1.6'/%3E%3Ccircle cx='24' cy='5' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --borte-dunkel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cg fill='%2316858a'%3E%3Cpath d='M12 0L17 5L12 10L7 5Z'/%3E%3Ccircle cx='0' cy='5' r='1.6'/%3E%3Ccircle cx='24' cy='5' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --vers-stern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23e3f5f4' stroke='%2316858a' stroke-width='1.6'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate%2845 20 20%29'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='10.5' fill='%23e3f5f4' stroke='%2316858a' stroke-width='1'/%3E%3C/svg%3E");
+  --rot: #a63d2a; --rot-hell: #f6e1da;
+  --orange: #9a5a12; --orange-hell: #f8ead2;
+  --blau: #1d3b72; --blau-hell: #e2e8f4;
+  --video: #0f2a5c;
+  --radius: 14px;
+  --schatten: 0 1px 2px rgba(60,40,10,.06), 0 6px 18px rgba(60,40,10,.07);
+  --schatten-hoch: 0 12px 30px rgba(40,25,5,.16);
+  color-scheme: light;
+}
+[data-thema="nacht"] {
+  --haupt: #d9b45a; --haupt-dunkel: #f0d48e; --haupt-hell: #26304d; --akzent: #e07a5f;
+  --knopf-text: #161c33;
+  --verlauf: linear-gradient(180deg, #122046, #070b1c);
+  --verlauf-text: linear-gradient(90deg, #d9b45a, #f0d48e 50%, #d9b45a);
+  --knopf-verlauf: linear-gradient(180deg, #d9b45a, #f0d48e);
+  --himmel: linear-gradient(160deg, #070b1c 0%, #122046 60%, #1d3b72 100%);
+  --gut: #7cc490; --gut-hell: #183326; --gut-verlauf: linear-gradient(90deg, #7cc490, #d9b45a);
+  --gold: #d9b45a; --gold-hell: #2e2a1c; --gold-leucht: #f0d48e;
+  --text: #efe6d0; --text-weich: #d9cfb6; --grau: #a99f88;
+  --linie: #2f3654; --feld-rand: #3b4366;
+  --flaeche: #161c33; --flaeche-2: #1e2541; --hinter: #0d1226;
+  --hinter-verlauf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d9b45a' stroke-width='1' opacity='0.10'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49M32 0v3M32 61v3M0 32h3M61 32h3'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate%2845 0 0%29'/%3E%3Crect x='58' y='-6' width='12' height='12' transform='rotate%2845 64 0%29'/%3E%3Crect x='-6' y='58' width='12' height='12' transform='rotate%2845 0 64%29'/%3E%3Crect x='58' y='58' width='12' height='12' transform='rotate%2845 64 64%29'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 64px, radial-gradient(ellipse at top, #161c33 0%, #0d1226 70%) fixed;
+  --muster-hell: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f0d48e' stroke-width='1' opacity='0.22'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate%2845 32 32%29'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cpath d='M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49M32 0v3M32 61v3M0 32h3M61 32h3'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate%2845 0 0%29'/%3E%3Crect x='58' y='-6' width='12' height='12' transform='rotate%2845 64 0%29'/%3E%3Crect x='-6' y='58' width='12' height='12' transform='rotate%2845 0 64%29'/%3E%3Crect x='58' y='58' width='12' height='12' transform='rotate%2845 64 64%29'/%3E%3C/g%3E%3C/svg%3E");
+  --borte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cg fill='%23f0d48e'%3E%3Cpath d='M12 0L17 5L12 10L7 5Z'/%3E%3Ccircle cx='0' cy='5' r='1.6'/%3E%3Ccircle cx='24' cy='5' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --borte-dunkel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cg fill='%23d9b45a'%3E%3Cpath d='M12 0L17 5L12 10L7 5Z'/%3E%3Ccircle cx='0' cy='5' r='1.6'/%3E%3Ccircle cx='24' cy='5' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --vers-stern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%232e2a1c' stroke='%23d9b45a' stroke-width='1.6'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate%2845 20 20%29'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='10.5' fill='%232e2a1c' stroke='%23d9b45a' stroke-width='1'/%3E%3C/svg%3E");
+  --rot: #e57373; --rot-hell: #3a1d1d;
+  --orange: #f0a35c; --orange-hell: #3a2a14;
+  --blau: #8fb3f0; --blau-hell: #1d2a4a;
+  --video: #070b1c;
+  --radius: 14px;
+  --schatten: 0 1px 2px rgba(60,40,10,.06), 0 6px 18px rgba(60,40,10,.35);
+  --schatten-hoch: 0 12px 30px rgba(40,25,5,.5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text); background: var(--hinter-verlauf); background-attachment: fixed;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+a { color: var(--haupt); }
+h1 { font-size: 1.6rem; margin: .2em 0 .6em; }
+h2 { font-size: 1.2rem; margin: 1.4em 0 .6em; }
+h3 { font-size: 1.05rem; margin: 1em 0 .4em; }
+.leise { color: var(--grau); font-size: .92rem; }
+[hidden] { display: none !important; }
+
+/* Kopf und Navigation */
+.kopf {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1rem;
+  padding: .6rem 1rem; background: var(--verlauf); color: #fff; box-shadow: 0 4px 20px rgba(0,0,0,.12);
+}
+.marke { display: flex; align-items: center; gap: .5rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.nav { display: flex; gap: .25rem; margin-left: auto; flex-wrap: wrap; }
+.nav a, .unten a { color: inherit; text-decoration: none; padding: .4rem .7rem; border-radius: 999px; }
+.nav a.aktiv { background: rgba(255,255,255,.22); backdrop-filter: blur(4px); }
+.unten {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; display: none;
+  background: color-mix(in srgb, var(--flaeche) 88%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--linie);
+  padding: .3rem .3rem calc(.3rem + env(safe-area-inset-bottom));
+}
+.unten a { flex: 1; display: flex; flex-direction: column; align-items: center; font-size: .72rem; color: var(--grau); padding: .3rem 0; }
+.unten a span { font-size: 1.3rem; line-height: 1.2; }
+.unten a.aktiv { color: var(--haupt); font-weight: 600; }
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .unten:not([hidden]) { display: flex; }
+}
+@media (min-width: 761px) { body { padding-bottom: 2rem; } }
+
+.inhalt { max-width: 980px; margin: 0 auto; padding: 1rem; }
+.laden { color: var(--grau); }
+
+/* Karten, Knöpfe, Formulare */
+.karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); padding: 1.1rem 1.2rem; margin-bottom: 1rem; box-shadow: var(--schatten); transition: transform .2s, box-shadow .2s; }
+.karte.hervor { border: 0; background: linear-gradient(var(--flaeche), var(--flaeche)) padding-box, var(--verlauf) border-box; border: 2px solid transparent; }
+.raster { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  font: inherit; font-weight: 600; border: 1px solid transparent; background: var(--knopf-verlauf); color: #fff;
+  padding: .55rem 1.1rem; border-radius: 999px; box-shadow: 0 3px 10px color-mix(in srgb, var(--haupt) 30%, transparent); transition: transform .15s, box-shadow .15s, filter .15s; cursor: pointer; text-decoration: none; min-height: 42px;
+}
+.knopf:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--haupt) 35%, transparent); }
+.knopf:active { transform: translateY(0) scale(.98); }
+.knopf:disabled { opacity: .5; cursor: not-allowed; }
+.knopf.zweit { background: var(--flaeche); color: var(--haupt); border-color: color-mix(in srgb, var(--haupt) 45%, transparent); box-shadow: none; }
+.knopf.rot { background: var(--rot); border-color: var(--rot); box-shadow: none; }
+.knopf.klein { padding: .25rem .6rem; min-height: 32px; font-size: .9rem; }
+.knopf.gross { font-size: 1.1rem; padding: .8rem 1.4rem; }
+.knopfreihe { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+form .feld { margin-bottom: .8rem; }
+label { display: block; font-weight: 600; margin-bottom: .25rem; font-size: .95rem; }
+input, select, textarea {
+  font: inherit; width: 100%; padding: .55rem .7rem; border: 1px solid var(--feld-rand); border-radius: 12px; background: var(--flaeche); color: var(--text);
+}
+input:focus, select:focus, textarea:focus, .knopf:focus-visible { outline: 3px solid color-mix(in srgb, var(--haupt) 35%, transparent); outline-offset: 1px; }
+input[type=checkbox], input[type=radio] { width: auto; }
+.zweispaltig { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+@media (max-width: 520px) { .zweispaltig { grid-template-columns: 1fr; } }
+.wahl { display: flex; gap: .5rem; }
+.wahl label { flex: 1; border: 2px solid var(--linie); border-radius: 12px; padding: .8rem; cursor: pointer; font-weight: 600; text-align: center; }
+.wahl input { position: absolute; opacity: 0; }
+.wahl label:has(input:checked) { border-color: var(--haupt); background: var(--haupt-hell); }
+.haken { display: flex; flex-wrap: wrap; gap: .4rem; }
+.haken label { display: inline-flex; gap: .35rem; align-items: center; font-weight: 500; border: 1px solid var(--linie); border-radius: 999px; padding: .3rem .8rem; cursor: pointer; }
+.haken label:has(input:checked) { background: var(--haupt-hell); border-color: var(--haupt); }
+.meldung { padding: .6rem .8rem; border-radius: 10px; background: var(--rot-hell); color: var(--rot); margin: .5rem 0; }
+.meldung.gut { background: var(--gut-hell); color: var(--gut); }
+
+/* Listen und Tabellen */
+.liste { list-style: none; padding: 0; margin: 0; }
+.liste li { display: flex; align-items: center; gap: .8rem; padding: .7rem 0; border-bottom: 1px solid var(--linie); }
+.liste li:last-child { border-bottom: 0; }
+.liste .wachsen { flex: 1; min-width: 0; }
+.datum { min-width: 3.4rem; text-align: center; background: var(--verlauf); color: #fff; border-radius: 10px; padding: .3rem .4rem; font-weight: 700; line-height: 1.15; }
+.datum small { display: block; font-weight: 500; font-size: .72rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid var(--linie); vertical-align: middle; }
+th { font-size: .85rem; color: var(--grau); font-weight: 600; }
+.tabelle-scroll { overflow-x: auto; }
+
+/* Status-Marken */
+.marke-s { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.s-anwesend { background: var(--gut-hell); color: var(--gut); }
+.s-verspaetet { background: var(--orange-hell); color: var(--orange); }
+.s-abwesend { background: var(--rot-hell); color: var(--rot); }
+.s-entschuldigt { background: var(--blau-hell); color: var(--blau); }
+.s-offen { background: var(--flaeche-2); color: var(--grau); }
+.live { display: inline-flex; align-items: center; gap: .3rem; color: var(--gut); font-weight: 600; font-size: .85rem; }
+.live::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: var(--gut); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gut) 25%, transparent); animation: puls 1.6s infinite; }
+@keyframes puls { 50% { box-shadow: 0 0 0 6px transparent; } }
+.matrix td, .matrix th { text-align: center; padding: .35rem; }
+.matrix td:first-child, .matrix th:first-child { text-align: left; white-space: nowrap; }
+.punkt { display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 50%; line-height: 1.4rem; font-size: .75rem; font-weight: 700; }
+
+/* Banner und Hinweise */
+.banner { background: var(--verlauf); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25); padding: .7rem 1rem; display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; font-weight: 600; }
+.banner .knopf { background: #fff; color: var(--haupt-dunkel); border-color: #fff; text-shadow: none; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
+  background: var(--text); color: #fff; padding: .7rem 1rem; border-radius: 10px; opacity: 0; pointer-events: none;
+  transition: .25s; max-width: 90vw; z-index: 50;
+}
+.toast.zeigen { opacity: 1; transform: translateX(-50%); }
+.countdown { font-size: 2rem; font-weight: 800; background: var(--verlauf-text, var(--verlauf)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.code { font: 700 1.6rem/1 ui-monospace, monospace; letter-spacing: .15em; color: var(--haupt); background: var(--haupt-hell); padding: .4rem .8rem; border-radius: 10px; display: inline-block; }
+
+/* Quran */
+.arabisch, .vers-ar { font-family: 'Amiri Quran', 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif; direction: rtl; }
+.suren { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6rem; }
+.sure-kachel { display: flex; gap: .7rem; align-items: center; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; transition: transform .15s, box-shadow .15s; padding: .6rem .8rem; text-decoration: none; color: inherit; }
+.sure-kachel:hover { border-color: var(--haupt); transform: translateY(-2px); box-shadow: var(--schatten-hoch); }
+.sure-nr { width: 2.3rem; height: 2.3rem; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--verlauf); color: #fff; box-shadow: 0 3px 8px color-mix(in srgb, var(--haupt) 30%, transparent); font-weight: 700; font-size: .9rem; }
+.sure-kachel .arabisch { margin-left: auto; font-size: 1.35rem; color: var(--haupt); }
+.sure-kopf { text-align: center; padding: 1.4rem; background: var(--himmel); color: #fff; box-shadow: var(--schatten-hoch); border-radius: var(--radius); margin-bottom: 1rem; }
+.sure-kopf .arabisch { font-size: 2.2rem; line-height: 1.6; }
+.basmala { text-align: center; font-size: 1.9rem; color: var(--haupt); margin: .5rem 0 1rem; }
+.vers { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; padding: .9rem 1rem; margin-bottom: .6rem; scroll-margin-top: 80px; }
+.vers.markiert { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); background: var(--gold-hell); }
+.vers-ar { font-size: 1.85rem; line-height: 2.3; text-align: right; }
+.vers-de { color: var(--text-weich); margin-top: .4rem; }
+.vers-nr { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; border: 1.5px solid var(--gold); color: var(--gold); border-radius: 50%; font-size: .8rem; font-weight: 700; margin-left: .3rem; font-family: system-ui, sans-serif; direction: ltr; }
+.werkzeug { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; position: sticky; top: 56px; z-index: 5; background: color-mix(in srgb, var(--hinter) 90%, transparent); backdrop-filter: blur(8px); padding: .5rem 0; }
+.werkzeug select, .werkzeug input { width: auto; }
+
+/* Hifz-Übersicht: 114 Suren */
+.hifz-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; }
+.hifz-zelle { aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; font-size: .78rem; font-weight: 700; background: var(--flaeche-2); color: var(--grau); position: relative; overflow: hidden; text-decoration: none; transition: transform .15s; }
+.hifz-zelle:hover { transform: scale(1.08); }
+.hifz-zelle .fuell { position: absolute; left: 0; bottom: 0; right: 0; background: color-mix(in srgb, var(--gut) 35%, transparent); }
+.hifz-zelle.voll { background: var(--gut-verlauf); color: #fff; box-shadow: 0 3px 8px color-mix(in srgb, var(--gut) 35%, transparent); }
+.hifz-zelle.voll .fuell { display: none; }
+.hifz-zelle.jetzt { outline: 3px solid var(--gold); }
+.hifz-zelle span { position: relative; }
+.balken { height: 10px; background: var(--flaeche-2); border-radius: 99px; overflow: hidden; }
+.balken > div { height: 100%; background: var(--gut-verlauf); border-radius: 99px; min-width: 6px; }
+
+/* Unterrichtsraum */
+.raum { display: grid; grid-template-columns: 1fr 340px; gap: 1rem; }
+@media (max-width: 900px) { .raum { grid-template-columns: 1fr; } }
+.videos { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-content: start; }
+.video { position: relative; background: var(--video); border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; }
+.video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video.ich video { transform: scaleX(-1); }
+.video .name { position: absolute; left: .5rem; bottom: .5rem; background: rgba(0,0,0,.5); backdrop-filter: blur(6px); color: #fff; padding: .15rem .55rem; border-radius: 8px; font-size: .85rem; }
+.video .platzhalter { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 2.5rem; font-weight: 700; background: var(--himmel); }
+.video.lehrer { outline: 3px solid var(--gold); }
+.steuerung { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin: .8rem 0; }
+.steuerung .knopf.aus { background: var(--rot); border-color: var(--rot); }
+.seite { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); display: flex; flex-direction: column; min-height: 420px; max-height: 78vh; }
+.reiter { display: flex; border-bottom: 1px solid var(--linie); }
+.reiter button { flex: 1; background: none; border: 0; padding: .7rem; font: inherit; font-weight: 600; color: var(--grau); cursor: pointer; border-bottom: 3px solid transparent; }
+.reiter button.aktiv { color: var(--haupt); border-bottom-color: var(--haupt); }
+.reiter-inhalt { flex: 1; overflow-y: auto; padding: .8rem; }
+.chat-zeile { margin-bottom: .5rem; }
+.chat-zeile b { color: var(--haupt); }
+.chat-eingabe { display: flex; gap: .4rem; padding: .6rem; border-top: 1px solid var(--linie); }
+.raum-quran .vers { padding: .6rem .7rem; }
+.raum-quran .vers-ar { font-size: 1.5rem; line-height: 2.1; }
+
+/* Heute, Ramadan, Bittgebet */
+.ramadan { position: relative; overflow: hidden; color: #fff; border: 0;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 68%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 42%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 78% 76%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 36% 88%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 6% 80%, #fff 50%, transparent 51%),
+    var(--himmel);
+  box-shadow: var(--schatten-hoch); }
+.ramadan::after { content: '☾'; position: absolute; right: .2rem; bottom: -1.2rem; font-size: 6rem; color: var(--gold-leucht); opacity: .35; text-shadow: 0 0 24px var(--gold-leucht); transform: rotate(-20deg); pointer-events: none; }
+.ramadan .leise { color: var(--gold-leucht); }
+.ramadan-zahl { font-size: clamp(1.6rem, 7vw, 2.4rem); white-space: nowrap; font-weight: 800; text-shadow: 0 2px 12px rgba(0,0,0,.25); margin: .2rem 0; font-variant-numeric: tabular-nums; }
+.ramadan-zahl small { font-size: .9rem; font-weight: 500; opacity: .8; }
+.vers-karte .vers-ar, .dua-karte .vers-ar { font-size: 1.6rem; line-height: 2.1; }
+.dua-karte { border-color: var(--gold); }
+.vers.spielt { border-color: var(--haupt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--haupt) 25%, transparent); }
+
+/* Kalender */
+.kalender { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.k-kopf { text-align: center; font-size: .8rem; color: var(--grau); font-weight: 600; padding: .2rem 0; }
+.k-tag { border: 1px solid var(--linie); border-radius: 10px; padding: .3rem; min-height: 64px; display: flex; flex-direction: column; align-items: center; background: var(--flaeche); }
+.k-tag b { font-size: 1.15rem; color: var(--haupt); }
+.k-tag small { font-size: .72rem; color: var(--grau); }
+.k-tag.freitag { background: var(--haupt-hell); }
+.k-tag.fest { background: var(--gold-hell); border-color: var(--gold); }
+.k-tag.heute { outline: 3px solid var(--haupt); }
+.k-punkte { display: flex; gap: 3px; align-items: center; min-height: 1rem; font-size: .8rem; }
+.p-weiss, .p-termin { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; }
+.p-weiss { background: var(--flaeche); border: 2px solid var(--gold); }
+.p-termin { background: var(--blau); }
+
+/* Player */
+.player-steuerung { display: flex; gap: .6rem; justify-content: center; margin: 1rem 0 .4rem; }
+.player-leiste {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 11;
+  width: min(640px, calc(100% - 1rem)); display: flex; align-items: center; gap: .3rem;
+  background: var(--verlauf); color: #fff; border-radius: 999px; padding: .4rem .7rem; box-shadow: var(--schatten-hoch);
+}
+@media (min-width: 761px) { .player-leiste { bottom: 1rem; } }
+.pl-knopf { background: none; border: 0; color: #fff; font-size: 1.15rem; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+.pl-knopf.gross { background: #fff; color: var(--haupt-dunkel); }
+.pl-text { flex: 1; min-width: 0; color: #fff; text-decoration: none; font-size: .88rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-text span { opacity: .8; }
+body.mit-player { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+
+/* Schriftgröße (einstellbar) */
+.vers-ar { font-size: var(--ar-groesse, 1.85rem); line-height: 2.25; }
+.vers-de { font-size: var(--de-groesse, 1rem); }
+.raum-quran .vers-ar { font-size: calc(var(--ar-groesse, 1.85rem) * .82); }
+.vers-karte .vers-ar, .dua-karte .vers-ar { font-size: calc(var(--ar-groesse, 1.85rem) * .87); }
+.schrift-regler { display: inline-flex; gap: .25rem; }
+
+/* Aktionen an Versen */
+.vers-aktionen { display: flex; gap: .3rem; flex-wrap: wrap; margin-top: .5rem; padding-top: .45rem; border-top: 1px dashed var(--linie); }
+.vers-aktionen button { font: inherit; font-size: .82rem; border: 1px solid var(--linie); background: var(--flaeche); color: var(--grau); border-radius: 999px; padding: .2rem .65rem; cursor: pointer; min-height: 30px; }
+.vers-aktionen button:hover { border-color: var(--haupt); color: var(--haupt); }
+.vers-aktionen button.an { background: var(--gut-hell); border-color: var(--gut); color: var(--gut); font-weight: 600; }
+.vers-aktionen [data-akt=lesezeichen].an { background: var(--gold-hell); border-color: var(--gold); color: var(--gold); }
+.vers.gelernt { border-left: 5px solid var(--gut); background: linear-gradient(90deg, color-mix(in srgb, var(--gut) 7%, var(--flaeche)), var(--flaeche) 40%); }
+.gelernt-marke { font-size: .75rem; font-weight: 700; color: #fff; background: var(--gut-verlauf); border-radius: 999px; padding: .05rem .45rem; }
+.sure-kachel .gelernt-marke { order: 3; }
+mark { background: var(--gold-hell); color: inherit; padding: 0 .1em; border-radius: 3px; }
+.pl-neu { display: flex; gap: .4rem; flex-wrap: wrap; }
+.pl-neu select { flex: 1 1 220px; }
+.pl-neu input { width: 5.5rem; }
+.liste li.spielt-jetzt { background: var(--haupt-hell); border-radius: 10px; padding-left: .4rem; }
+
+/* ---------- Motivation und Farbwelt-Auswahl ---------- */
+h1 { letter-spacing: -.01em; }
+.titel-verlauf { background: var(--verlauf-text, var(--verlauf)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.motivation { display: flex; gap: 1.1rem; align-items: center; }
+.ring { width: 96px; height: 96px; flex: none; display: grid; place-items: center; position: relative; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring circle { fill: none; stroke-width: 7; }
+.ring .ring-spur { stroke: color-mix(in srgb, var(--gold) 20%, transparent); }
+.ring .ring-wert { stroke: var(--gold); stroke-linecap: round; }
+.ring-text { position: relative; text-align: center; line-height: 1.1; }
+.ring b { display: block; font-size: 1.3rem; font-weight: 700; color: var(--haupt); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.ring b span { font-size: .62em; font-weight: 600; margin-left: .08em; }
+.ring small { display: block; font-size: .62rem; color: var(--grau); margin-top: .1rem; }
+.spruch { font-size: 1.05rem; font-weight: 600; margin: 0 0 .3rem; }
+.abzeichen { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+.abzeichen span { font-size: .8rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; background: var(--flaeche-2); color: var(--grau); border: 1px solid var(--linie); }
+.abzeichen span.erreicht { background: var(--gold-hell); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 40%, transparent); }
+.themen { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; }
+.thema-wahl { border: 2px solid var(--linie); border-radius: 16px; padding: .5rem; background: var(--flaeche); cursor: pointer; font: inherit; color: var(--text); text-align: left; }
+.thema-wahl.an { border-color: var(--haupt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--haupt) 25%, transparent); }
+.thema-wahl i { display: block; height: 46px; border-radius: 10px; margin-bottom: .4rem; }
+.thema-wahl b { display: block; }
+.thema-wahl small { color: var(--grau); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ================= Kunst-Schicht: illuminierte Handschrift ================= */
+h1, h2, h3, .marke span, .spruch, .sure-kopf b, .ramadan-zahl, .countdown { font-family: 'Amiri', Georgia, 'Times New Roman', serif; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: 0; color: var(--haupt); }
+[data-thema="nacht"] h1 { color: var(--gold-leucht); }
+h2 { font-size: 1.45rem; color: var(--text); display: flex; align-items: center; gap: .55rem; }
+h2::before { content: '۞'; color: var(--gold); font-size: 1.1em; line-height: 1; }
+.karte h2::before, .seite h2::before { content: none; }
+h3 { font-size: 1.2rem; }
+
+/* Kopf: Lapis mit Goldmuster und Ornamentborte */
+.kopf { background: var(--muster-hell) 0 0 / 48px 48px, var(--verlauf); box-shadow: 0 2px 0 var(--gold), 0 6px 18px rgba(0,0,0,.18); padding-bottom: .85rem; }
+.kopf::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--borte) repeat-x center / 18px 8px; opacity: .9; }
+.marke span { font-size: 1.35rem; font-weight: 700; color: var(--gold-leucht); letter-spacing: .02em; }
+.nav a { color: #f3e9d4; }
+.nav a.aktiv { background: rgba(217,180,90,.18); color: #fff; box-shadow: inset 0 0 0 1px rgba(217,180,90,.5); }
+[data-thema="nacht"] .nav a, [data-thema="nacht"] .marke span { color: var(--gold-leucht); }
+
+/* Karten mit Doppelrahmen wie in einer Handschrift */
+.karte {
+  background: var(--flaeche); border: 1px solid var(--feld-rand); border-radius: var(--radius);
+  box-shadow: inset 0 0 0 4px var(--flaeche), inset 0 0 0 5px color-mix(in srgb, var(--gold) 28%, transparent), var(--schatten);
+  padding: 1.2rem 1.3rem;
+}
+.karte.hervor {
+  background: var(--gold-hell); border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 4px var(--gold-hell), inset 0 0 0 5px color-mix(in srgb, var(--gold) 55%, transparent), var(--schatten);
+}
+.vers-karte, .dua-karte { position: relative; }
+.dua-karte { border-color: var(--gold); }
+.dua-karte::before, .vers-karte::before {
+  content: ''; position: absolute; left: 50%; top: -7px; transform: translateX(-50%); width: 120px; height: 12px;
+  background: var(--borte-dunkel) repeat-x center / 18px 8px; background-color: var(--hinter); border-radius: 6px;
+}
+
+/* Knöpfe: Lapis mit Goldkante */
+.knopf {
+  background: var(--knopf-verlauf); color: var(--knopf-text); border: 1px solid var(--gold);
+  border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(40,25,5,.15);
+  letter-spacing: .01em;
+}
+.knopf:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 14px rgba(40,25,5,.2); }
+.knopf.zweit { background: var(--flaeche); color: var(--haupt); border-color: color-mix(in srgb, var(--gold) 70%, transparent); box-shadow: none; }
+.knopf.rot { background: var(--rot); border-color: var(--rot); color: #fff; }
+.banner { background: var(--muster-hell) 0 0 / 48px 48px, var(--verlauf); color: var(--gold-leucht); border-bottom: 2px solid var(--gold); text-shadow: none; }
+.banner .knopf { background: var(--gold-leucht); color: #1b1408; border-color: var(--gold-leucht); }
+input, select, textarea { background: var(--flaeche); border-color: var(--feld-rand); border-radius: 10px; }
+
+/* Datum, Nummern, Marken */
+.datum { background: var(--verlauf); color: var(--gold-leucht); border: 1px solid var(--gold); border-radius: 10px; }
+.sure-nr {
+  width: 2.6rem; height: 2.6rem; border-radius: 0; box-shadow: none; color: var(--haupt-dunkel); font-size: .85rem;
+  background: var(--vers-stern) center / contain no-repeat;
+}
+[data-thema="nacht"] .sure-nr { color: var(--gold-leucht); }
+.vers-nr {
+  border: 0; border-radius: 0; min-width: 2.3rem; height: 2.3rem; color: var(--haupt-dunkel);
+  background: var(--vers-stern) center / contain no-repeat; font-size: .78rem;
+}
+[data-thema="nacht"] .vers-nr { color: var(--gold-leucht); }
+.sure-kachel { border-radius: 12px; border-color: var(--linie); }
+.sure-kachel:hover { border-color: var(--gold); box-shadow: var(--schatten-hoch); }
+.sure-kachel .arabisch { color: var(--gold); }
+.code { background: var(--gold-hell); color: var(--haupt); border: 1px dashed var(--gold); }
+
+/* Sure-Kopf als Kartusche */
+.sure-kopf {
+  position: relative; background: var(--muster-hell) 0 0 / 48px 48px, var(--himmel); color: #f3e9d4;
+  border: 2px solid var(--gold); border-radius: 18px;
+  box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--himmel-ende, #000) 0%, transparent), inset 0 0 0 6px var(--gold-leucht), var(--schatten-hoch);
+  padding: 1.6rem 1.2rem;
+}
+.sure-kopf .arabisch { color: var(--gold-leucht); font-size: 2.6rem; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.sure-kopf b { color: #fff; font-size: 1.2rem; }
+.basmala { color: var(--gold); font-size: 2.1rem; }
+.basmala::before, .basmala::after { content: ''; display: block; height: 10px; margin: .2rem auto; width: min(320px, 70%); background: var(--borte-dunkel) repeat-x center / 18px 8px; opacity: .7; }
+
+/* Verse */
+.vers { border-radius: 12px; border-color: var(--linie); }
+.vers.markiert { background: var(--gold-hell); border-color: var(--gold); }
+.vers.gelernt { border-left: 4px solid var(--gut); background: linear-gradient(90deg, color-mix(in srgb, var(--gut) 8%, var(--flaeche)), var(--flaeche) 35%); }
+
+/* Ramadan-Karte: Nachthimmel mit Goldsternen */
+.ramadan {
+  background: var(--muster-hell) 0 0 / 48px 48px, var(--himmel); color: #f3e9d4;
+  border: 2px solid var(--gold) !important;
+  box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px color-mix(in srgb, var(--gold-leucht) 60%, transparent), var(--schatten-hoch);
+}
+.ramadan::after { content: '☪'; opacity: .28; color: var(--gold-leucht); text-shadow: none; transform: none; right: .6rem; bottom: -.8rem; font-size: 5.5rem; }
+.ramadan .leise { color: var(--gold-leucht); }
+.ramadan-zahl { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.ramadan-zahl small { font-family: system-ui, sans-serif; }
+
+/* Fortschritt */
+[data-thema="nacht"] .ring b { color: var(--gold-leucht); }
+.balken > div { background: linear-gradient(90deg, var(--gold), var(--gold-leucht)); }
+.hifz-zelle { border-radius: 6px; border: 1px solid var(--linie); }
+.hifz-zelle.voll { background: var(--knopf-verlauf); color: var(--gold-leucht); border-color: var(--gold); box-shadow: none; }
+.hifz-zelle .fuell { background: color-mix(in srgb, var(--gold) 30%, transparent); }
+.hifz-zelle.jetzt { outline: 2px solid var(--akzent); outline-offset: 1px; }
+.abzeichen span.erreicht { background: var(--gold-hell); color: var(--haupt); border-color: var(--gold); }
+
+/* Unten-Leiste, Player, Kalender */
+.unten { background: color-mix(in srgb, var(--flaeche) 94%, transparent); border-top: 2px solid var(--gold); }
+.unten a.aktiv { color: var(--haupt); }
+[data-thema="nacht"] .unten a.aktiv { color: var(--gold-leucht); }
+.player-leiste { background: var(--muster-hell) 0 0 / 48px 48px, var(--verlauf); border: 1px solid var(--gold); border-radius: 14px; }
+.pl-knopf { color: var(--gold-leucht); }
+.pl-knopf.gross { background: var(--gold-leucht); color: #1b1408; }
+.k-tag { border-radius: 8px; }
+.k-tag b { font-family: 'Amiri', serif; font-size: 1.3rem; }
+.k-tag.freitag { background: var(--haupt-hell); }
+.k-tag.fest { background: var(--gold-hell); border-color: var(--gold); }
+.k-tag.heute { outline: 2px solid var(--akzent); }
+.titel-verlauf { font-size: 2.4rem !important; }
+.video .platzhalter { background: var(--muster-hell) 0 0 / 48px 48px, var(--himmel); color: var(--gold-leucht); font-family: 'Amiri', serif; }
+.video.lehrer { outline: 2px solid var(--gold); }
+.reiter button.aktiv { color: var(--haupt); border-bottom-color: var(--gold); }
+.thema-wahl i { border: 1px solid var(--gold); }
+.thema-wahl.an { border-color: var(--gold); }
+
+/* ---------- Neues Layout (E-013): Symbole, Leiste, Startseite, Leseansicht, Konto ---------- */
+.ico { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: -5px; }
+.ico.klein { width: 18px; height: 18px; vertical-align: -4px; }
+.knopf .ico { margin-right: .1rem; }
+
+/* Untere Leiste */
+.unten a { gap: 2px; padding: .45rem 0 .35rem; position: relative; isolation: isolate; font-size: .74rem; min-height: 48px; }
+.unten a span { font-size: inherit; line-height: 1.2; }
+.unten a .ico { width: 24px; height: 24px; }
+.unten a.aktiv::before { content: ''; position: absolute; top: 4px; width: 52px; height: 30px; border-radius: 999px; background: var(--haupt-hell); z-index: -1; }
+.unten a:focus-visible { outline: 2px solid var(--haupt); outline-offset: -2px; border-radius: 12px; }
+
+/* Startseite */
+.gruss { font-size: 1.55rem; margin: .1em 0 .1em; }
+.datum-zeile { color: var(--grau); margin: 0 0 1rem; font-size: .95rem; }
+.haupt-karte { padding: 1.1rem 1.2rem 1.2rem; }
+.haupt-karte .oben { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; color: var(--grau); font-size: .9rem; flex-wrap: wrap; }
+.haupt-karte h2 { margin: .25rem 0 .1rem; font-size: 1.45rem; }
+.haupt-karte .wann { font-family: 'Amiri', Georgia, serif; font-size: 1.6rem; color: var(--gold); margin: .5rem 0 .8rem; line-height: 1.2; }
+.knopf.voll { width: 100%; justify-content: center; display: flex; align-items: center; gap: .5rem; }
+.zeile-knoepfe { display: flex; gap: .5rem; margin-top: .6rem; }
+.zeile-knoepfe .knopf { flex: 1; justify-content: center; display: flex; align-items: center; gap: .4rem; min-width: 0; }
+.hinweis-klein { font-size: .85rem; color: var(--grau); margin: .55rem 0 0; text-align: center; }
+.titelzeile { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.titelzeile h3 { margin: 0; font-size: 1.15rem; }
+.etikett { font-size: .8rem; color: var(--grau); }
+.mehr-link { display: inline-flex; align-items: center; gap: .25rem; font-weight: 600; font-size: .95rem; text-decoration: none; white-space: nowrap; }
+.sure-zeile { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-top: .3rem; }
+.sure-zeile b { font-size: 1.1rem; }
+.sure-zeile .arabisch { font-size: 1.5rem; }
+.balken.lern { height: 8px; margin: .55rem 0 .3rem; border: 1px solid var(--linie); }
+.balken.lern > div { background: var(--gut-verlauf); min-width: 0; }
+.vers-kompakt .vers-ar { font-size: calc(var(--ar-groesse, 1.85rem) * .84); line-height: 2.05; margin: .3rem 0; }
+.vers-kompakt .vers-de { font-size: .95rem; }
+.ramadan.kompakt { padding: 1rem 1.2rem; }
+.ramadan.kompakt .ramadan-zahl { font-size: clamp(1.35rem, 6vw, 1.9rem); margin: .1rem 0; }
+.ramadan.kompakt p:last-child { font-size: .9rem; }
+.dua-karte.kompakt .vers-ar { font-size: calc(var(--ar-groesse, 1.85rem) * .78); line-height: 2; margin: .3rem 0; }
+.dua-karte.kompakt p { font-size: .95rem; }
+.hifz-karte .motivation { gap: .9rem; margin-top: .55rem; }
+.hifz-karte .ring { width: 78px; height: 78px; }
+.hifz-karte .ring b { font-size: 1.1rem; }
+.hifz-karte .ring small { font-size: .58rem; }
+.hifz-karte .spruch { font-size: 1rem; margin: 0 0 .15rem; }
+.hifz-karte .trenn { border-top: 1px solid var(--linie); margin: .8rem 0 .5rem; }
+.hifz-karte .abzeichen span { font-size: .76rem; }
+
+/* Leseansicht */
+.lese-leiste { position: sticky; top: var(--kopf-hoehe, 3.5rem); z-index: 5; display: flex; align-items: center; gap: .4rem; padding: .45rem 1rem .6rem; margin: -.45rem -1rem 0; background: color-mix(in srgb, var(--flaeche) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--linie) 60%, transparent); }
+.rund { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche); color: var(--haupt); display: grid; place-items: center; flex: none; box-shadow: var(--schatten); cursor: pointer; text-decoration: none; }
+.rund.voll { background: var(--knopf-verlauf); color: var(--knopf-text); border: 0; }
+.rund[aria-expanded="true"] { background: var(--haupt-hell); }
+.sure-wahl-neu { flex: 1; min-width: 0; height: 44px; border-radius: 999px; border: 1px solid var(--linie); background: var(--flaeche); padding: 0 .9rem; font-weight: 600; color: var(--text); box-shadow: var(--schatten); font-size: 1rem; text-overflow: ellipsis; }
+.lese-optionen { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; box-shadow: var(--schatten-hoch); padding: .8rem 1rem; margin: 0 0 .8rem; }
+.lese-optionen .feld { margin-bottom: .6rem; }
+.lese-optionen .knopfreihe + .knopfreihe { margin-top: .5rem; }
+.sure-kopf.kompakt { padding: .8rem 1rem .9rem; }
+.sure-kopf.kompakt .arabisch { font-size: 1.9rem; line-height: 1.5; }
+.sure-kopf .meta { font-size: .85rem; opacity: .9; }
+.sure-kopf .balken.lern { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.25); margin: .5rem auto .3rem; max-width: 220px; }
+.lese-leiste ~ #verse .vers { scroll-margin-top: calc(var(--kopf-hoehe, 3.5rem) + 4.5rem); }
+.vers .vers-kopfzeile { display: flex; justify-content: space-between; align-items: center; margin-bottom: -.2rem; }
+.vers .stelle { font-size: .8rem; color: var(--grau); font-weight: 600; letter-spacing: .02em; display: inline-flex; gap: .5rem; align-items: center; }
+.marke-gelernt { font-size: .75rem; color: var(--gut); font-weight: 700; display: inline-flex; align-items: center; gap: .2rem; }
+.marke-lz { color: var(--gold); display: inline-flex; }
+.vers-menue-wrap { position: relative; }
+.punkte { width: 40px; height: 40px; border-radius: 999px; border: 0; background: transparent; color: var(--grau); display: grid; place-items: center; cursor: pointer; }
+.punkte[aria-expanded="true"] { background: var(--haupt-hell); color: var(--haupt); }
+.menue { position: absolute; right: 0; top: 2.6rem; z-index: 6; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; box-shadow: var(--schatten-hoch); padding: .35rem; width: 272px; max-width: calc(100vw - 3rem); }
+.menue button { display: flex; width: 100%; align-items: center; gap: .65rem; padding: .6rem .7rem; border-radius: 10px; color: var(--text); font-size: .95rem; border: 0; background: transparent; text-align: left; cursor: pointer; font: inherit; }
+.menue button:hover, .menue button:focus-visible { background: var(--flaeche-2); }
+.menue .ico { color: var(--haupt); }
+
+/* Konto */
+.profil { display: flex; gap: .9rem; align-items: center; }
+.avatar { width: 54px; height: 54px; border-radius: 999px; background: var(--verlauf); color: var(--gold-leucht); display: grid; place-items: center; font-family: 'Amiri', serif; font-size: 1.4rem; font-weight: 700; flex: none; }
+.profil b { font-size: 1.1rem; }
+.abschnitt::before { content: none; }
+.abschnitt { font-family: system-ui, sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--grau); margin: 1.3rem .3rem .5rem; font-weight: 700; }
+.liste-karte { padding: .25rem 0; }
+.zeile { display: flex; align-items: center; gap: .8rem; padding: .8rem 1.1rem; border-bottom: 1px solid var(--linie); color: inherit; text-decoration: none; }
+.zeile:last-child { border-bottom: 0; }
+button.zeile { width: 100%; background: transparent; border-left: 0; border-right: 0; border-top: 0; font: inherit; text-align: left; cursor: pointer; }
+.zeile > .ico { color: var(--haupt); }
+.zeile .txt { flex: 1; min-width: 0; }
+.zeile .txt small { display: block; color: var(--grau); font-size: .83rem; margin-top: .1rem; }
+.zeile .pfeil { color: var(--grau); }
+.knopf-text { border: 1px solid var(--linie); background: var(--flaeche); color: var(--haupt); font-weight: 600; border-radius: 999px; padding: .35rem .8rem; font-size: .85rem; white-space: nowrap; cursor: pointer; min-height: 32px; }
+.zeile.gefahr, .zeile.gefahr > .ico { color: var(--rot); }
+.gefahr-karte { border-color: color-mix(in srgb, var(--rot) 35%, var(--linie)); }
+.punkt-gruen { width: 8px; height: 8px; border-radius: 999px; background: var(--gut); display: inline-block; margin-right: .3rem; vertical-align: middle; }
+.feld-zeile { display: flex; gap: .5rem; }
+.feld-zeile input { flex: 1; min-width: 0; }
+.konto-form { padding: .2rem 1.1rem 1rem; }
+.vers .marke-gelernt, .vers .marke-lz { display: none; }
+.vers.gelernt .marke-gelernt, .vers.lz .marke-lz { display: inline-flex; }
+.menue button.an .wenn-aus, .menue button:not(.an) .wenn-an { display: none; }
+
+/* Wartendes Lehrerkonto, Verwaltung, Wiederholen (E-016, E-017) */
+.warte-kopf { display: flex; align-items: center; gap: .6rem; }
+.warte-kopf .ico { width: 1.6rem; height: 1.6rem; color: var(--gold); flex: none; }
+.warte-kopf h2 { margin: 0; font-size: 1.35rem; }
+.hinweis-zeile { display: flex; align-items: center; gap: .8rem; color: inherit; text-decoration: none; border-color: var(--gold); background: var(--gold-hell); }
+.hinweis-zeile > .ico { color: var(--gold); flex: none; }
+.hinweis-zeile .txt { flex: 1; min-width: 0; }
+.hinweis-zeile .pfeil { color: var(--grau); }
+.wiederholen-zeile { display: flex; align-items: center; gap: .8rem; color: inherit; text-decoration: none; padding: .2rem 0; }
+.wiederholen-zeile > .ico { color: var(--haupt); flex: none; width: 1.5rem; height: 1.5rem; }
+.wiederholen-zeile .txt { flex: 1; min-width: 0; }
+.wiederholen-zeile .txt small { display: block; color: var(--grau); font-size: .85rem; }
+.wiederholen-zeile .pfeil { color: var(--grau); }
+.w-karte .titelzeile h3 { font-size: 1.2rem; }
+.admin-zeile { flex-wrap: wrap; }
+.admin-zeile .txt { flex-basis: 10rem; }
+.admin-zeile .txt b { font-weight: 600; }
+.admin-zeile .umbruch { overflow-wrap: anywhere; }
+.admin-zeile > .knopf, .admin-zeile > .knopf-text { margin-left: auto; }
+.w-frage { margin: .9rem 0 .4rem; font-weight: 600; font-size: .95rem; }
+.w-bewertung { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.w-knopf { font: inherit; font-weight: 700; font-size: .95rem; border-radius: 12px; padding: .55rem .3rem; min-height: 56px; cursor: pointer; border: 1.5px solid; background: var(--flaeche); line-height: 1.2; }
+.w-knopf small { display: block; font-weight: 500; font-size: .76rem; margin-top: .15rem; color: var(--grau); }
+.w-knopf.sicher { border-color: var(--gut); color: var(--gut); }
+.w-knopf.unsicher { border-color: var(--orange); color: var(--orange); }
+.w-knopf.vergessen { border-color: var(--rot); color: var(--rot); }
+.w-knopf:hover { background: var(--flaeche-2); }
+.w-knopf:disabled { opacity: .5; cursor: default; }
+.w-tag { min-width: 4.8rem; font-weight: 700; color: var(--haupt); font-size: .9rem; }
+.leer-karte { text-align: center; padding: 1.6rem 1.2rem; }
+.leer-karte > .ico { width: 2.2rem; height: 2.2rem; color: var(--haupt); }
+.leer-karte.fertig > .ico { color: var(--gut); }
+.leer-karte h2 { margin: .4rem 0 .3rem; font-size: 1.3rem; }
+.w-erklaerung summary { cursor: pointer; font-weight: 700; color: var(--haupt); min-height: 32px; display: flex; align-items: center; }
+.w-erklaerung ul { padding-left: 1.2rem; }
+.w-erklaerung li { margin: .3rem 0; }
+
+/* Tabellen als Karten auf schmalen Bildschirmen, Kalender, Termin verschieben (Roadmap Phase 2) */
+.verschieben-form { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--linie); }
+@media (max-width: 600px) {
+  .tabelle-scroll:has(> .karten-tabelle) { overflow-x: visible; }
+  .karten-tabelle, .karten-tabelle tbody, .karten-tabelle tr, .karten-tabelle td { display: block; }
+  .karten-tabelle tr:has(> th) { display: none; }
+  .karten-tabelle tr { position: relative; padding: .75rem 0; border-bottom: 1px solid var(--linie); }
+  .karten-tabelle tr:last-child { border-bottom: 0; }
+  .karten-tabelle td { border: 0; padding: .12rem 0; }
+  .karten-tabelle td[data-label] { position: relative; padding-left: 6.8rem; }
+  .karten-tabelle td[data-label]::before { content: attr(data-label); position: absolute; left: 0; top: .2rem; width: 6.2rem; color: var(--grau); font-size: .85rem; }
+  .karten-tabelle td.k-titel { padding-right: 4.5rem; margin-bottom: .25rem; font-weight: 600; }
+  .karten-tabelle td.k-leer { display: none; }
+  .karten-tabelle td.k-aktion { position: absolute; top: .65rem; right: 0; padding: 0; }
+  .karten-tabelle .k-datum { display: block; color: var(--grau); font-weight: 400; font-size: .85rem; }
+  .karten-tabelle select { max-width: 100%; }
+  .k-tag { padding: .25rem .1rem; min-width: 0; overflow: hidden; }
+  .k-tag small { font-size: .62rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+}
+.k-monat { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.k-monat > div { flex: 1; min-width: 0; text-align: center; }
+
+/* ================= Feinschliff (E-020): ruhigere Farben, klare Hierarchie ================= */
+/* Status-Farben gedämpft, passend zu Pergament und Gold. Kontrast ≥ 4,5:1 auf Fläche und Hell-Ton. */
+:root, [data-thema="lapis"], [data-thema="smaragd"], [data-thema="isfahan"] {
+  --gut: #4f6a3f; --gut-hell: #e9ecdc;
+  --rot: #93493b; --rot-hell: #f3e4dc;
+  --orange: #83612a; --orange-hell: #f4e9d2;
+  --blau: #3f5677; --blau-hell: #e6eaf0;
+  --fortschritt: #8a6418;
+}
+[data-thema="smaragd"] { --fortschritt: #7e5f18; }
+[data-thema="isfahan"] { --gut: #3d6a55; --gut-hell: #e3ece6; --fortschritt: #11686c; }
+[data-thema="nacht"] {
+  --gut: #a5bf90; --gut-hell: #232e26;
+  --rot: #d9917f; --rot-hell: #38242a;
+  --orange: #d6aa6c; --orange-hell: #332a1e;
+  --blau: #a3b5d6; --blau-hell: #222c44;
+  --fortschritt: #d9b45a;
+}
+:root, [data-thema] {
+  --gut-verlauf: var(--gut);
+  --fortschritt-spur: color-mix(in srgb, var(--text) 10%, var(--flaeche));
+  --fortschritt-rand: color-mix(in srgb, var(--text) 22%, var(--flaeche));
+}
+
+/* Karten: ein ruhiger Rahmen. Den Doppelrahmen behält nur die wichtigste Karte (.hervor). */
+.karte { border: 1px solid var(--linie); box-shadow: 0 1px 2px rgba(60,40,10,.05), 0 4px 14px rgba(60,40,10,.05); }
+[data-thema="nacht"] .knopf.rot { color: #1b1408; }
+[data-thema="nacht"] .karte { box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.karte.hervor { box-shadow: inset 0 0 0 4px var(--gold-hell), inset 0 0 0 5px color-mix(in srgb, var(--gold) 55%, transparent), var(--schatten); }
+
+/* Zweitknöpfe: neutral statt blauer Schrift */
+.knopf.zweit { background: var(--flaeche); color: var(--text); border-color: var(--feld-rand); box-shadow: none; }
+.knopf.zweit:hover { background: var(--flaeche-2); filter: none; }
+.knopf-text { display: inline-flex; align-items: center; gap: .35rem; color: var(--text-weich); border-color: var(--feld-rand); font-weight: 600; min-height: 36px; }
+.knopf-text:hover { background: var(--flaeche-2); }
+.knopf-text:focus-visible { outline: 3px solid color-mix(in srgb, var(--haupt) 35%, transparent); outline-offset: 1px; }
+.mehr-link { color: var(--text-weich); font-size: .9rem; }
+.mehr-link .ico { color: var(--gold); }
+.rund { color: var(--text); }
+.w-erklaerung summary { color: var(--text); }
+a.knopf-text { text-decoration: none; }
+.neben-aktionen { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+
+/* Fortschrittsbalken und Ring: dunkles Gold auf deutlich sichtbarer Spur (Kontrast ≥ 4:1) */
+.balken, .balken.lern { background: var(--fortschritt-spur); box-shadow: inset 0 0 0 1px var(--fortschritt-rand); border: 0; }
+.balken > div, .balken.lern > div { background: var(--fortschritt); }
+.sure-kopf .balken.lern { background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+.sure-kopf .balken.lern > div { background: var(--gold-leucht); }
+.ring .ring-spur { stroke: var(--fortschritt-spur); }
+.ring .ring-wert { stroke: var(--fortschritt); }
+
+/* Startseite: Ramadan-Karte als ruhige Karte statt dunklem Block */
+.ramadan.kompakt { background: var(--flaeche); color: var(--text); border: 1px solid var(--linie) !important; box-shadow: 0 1px 2px rgba(60,40,10,.05), 0 4px 14px rgba(60,40,10,.05); }
+.ramadan.kompakt .leise { color: var(--grau); }
+.ramadan.kompakt .ramadan-zahl { color: var(--haupt); text-shadow: none; }
+[data-thema="nacht"] .ramadan.kompakt .ramadan-zahl { color: var(--gold-leucht); }
+.ramadan.kompakt::after { color: var(--gold); opacity: .18; }
+.ramadan.kompakt p.leise:last-child { font-size: .82rem; }
+.hifz-karte .motivation { align-items: center; }
+
+/* Wiederholen: Bewertung in sanften Tönen, Frage leiser */
+.w-frage { font-size: .85rem; color: var(--grau); font-weight: 600; margin: .8rem 0 .35rem; }
+.w-knopf { border: 1px solid transparent; }
+.w-knopf.sicher { background: var(--gut-hell); color: var(--gut); border-color: color-mix(in srgb, var(--gut) 25%, transparent); }
+.w-knopf.unsicher { background: var(--orange-hell); color: var(--orange); border-color: color-mix(in srgb, var(--orange) 25%, transparent); }
+.w-knopf.vergessen { background: var(--rot-hell); color: var(--rot); border-color: color-mix(in srgb, var(--rot) 25%, transparent); }
+.w-knopf small { color: var(--text-weich); }
+.w-knopf:hover { filter: brightness(.97); }
+[data-thema="nacht"] .w-knopf:hover { filter: brightness(1.15); }
+
+/* Übersicht für Admins (E-021) */
+.ue-zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .4rem 0 .2rem; }
+.ue-zahlen > div { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: .6rem .5rem; text-align: center; }
+.ue-zahlen b { display: block; font-size: 1.5rem; line-height: 1.2; color: var(--haupt); font-variant-numeric: tabular-nums; }
+[data-thema="nacht"] .ue-zahlen b { color: var(--gold-leucht); }
+.ue-zahlen small { display: block; color: var(--grau); font-size: .78rem; line-height: 1.25; }
+.ue-kopf { padding: .8rem 1.1rem .6rem; border-bottom: 1px solid var(--linie); }
+.ue-kopf h3 { margin: 0; font-size: 1.15rem; }
+.ue-meta { margin: .3rem 0 0; font-size: .85rem; }
+.ue-da { font-size: .85rem; color: var(--text-weich); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zeile-link { display: flex; align-items: center; gap: .8rem; color: inherit; text-decoration: none; padding: .8rem 1.1rem; }
+.zeile-link > .ico { color: var(--haupt); }
+.zeile-link .txt { flex: 1; min-width: 0; }
+.zeile-link .txt small { display: block; color: var(--grau); font-size: .83rem; }
+.zeile-link .pfeil { color: var(--grau); }
+
+/* Symbole statt Emojis (E-022) */
+.mit-symbol { display: flex; align-items: center; gap: .55rem; }
+.mit-symbol > .ico { color: var(--gold); width: 1.25em; height: 1.25em; }
+.info-zeile { display: flex; align-items: flex-start; gap: .55rem; }
+.info-zeile > .ico { color: var(--gold); flex: none; margin-top: .05rem; }
+.banner .info-zeile > .ico { color: inherit; }
+.pl-knopf { display: grid; place-items: center; }
+.pl-knopf .ico { width: 22px; height: 22px; }
+.pl-knopf.gross .ico { fill: currentColor; }
+.player-steuerung .knopf .ico, .steuerung .knopf .ico { margin-right: .1rem; }
+#pl-start .ico, .knopf .ico[aria-hidden] { flex: none; }
+[data-thema="nacht"] .steuerung .knopf.aus { color: #1b1408; }
+.vers-aktionen button { display: inline-flex; align-items: center; gap: .25rem; }
+/* Sure-Namen in der Liste: dunkleres Gold, damit der arabische Name 4,5:1 erreicht (vorher 3,7:1) */
+.sure-kachel .arabisch { color: var(--fortschritt); }

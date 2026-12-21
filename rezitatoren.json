@@ -1,0 +1,15 @@
+{
+  "hinweis": "Audio pro Vers. 'everyayah' = Ordner auf everyayah.com/data/, 'islamicnetwork' = Edition auf cdn.islamic.network (Ersatzquelle). Weitere Rezitatoren können hier ergänzt werden.",
+  "rezitatoren": [
+    { "id": "alafasy", "name": "Mishary Rashid Alafasy", "name_ar": "مشاري راشد العفاسي", "everyayah": "Alafasy_128kbps", "islamicnetwork": "ar.alafasy" },
+    { "id": "abdulbasit", "name": "Abdul Basit Abdus Samad (Murattal)", "name_ar": "عبد الباسط عبد الصمد", "everyayah": "Abdul_Basit_Murattal_192kbps", "islamicnetwork": "ar.abdulbasitmurattal" },
+    { "id": "husary", "name": "Mahmoud Khalil Al-Husary", "name_ar": "محمود خليل الحصري", "everyayah": "Husary_128kbps", "islamicnetwork": "ar.husary" },
+    { "id": "minshawi", "name": "Mohamed Siddiq Al-Minshawi", "name_ar": "محمد صديق المنشاوي", "everyayah": "Minshawy_Murattal_128kbps", "islamicnetwork": "ar.minshawi" },
+    { "id": "sudais", "name": "Abdur-Rahman As-Sudais", "name_ar": "عبد الرحمن السديس", "everyayah": "Abdurrahmaan_As-Sudais_192kbps", "islamicnetwork": "ar.abdurrahmaansudais" },
+    { "id": "shuraim", "name": "Saud Ash-Shuraim", "name_ar": "سعود الشريم", "everyayah": "Saood_ash-Shuraym_128kbps", "islamicnetwork": "ar.saoodshuraym" },
+    { "id": "maher", "name": "Maher Al-Muaiqly", "name_ar": "ماهر المعيقلي", "everyayah": "MaherAlMuaiqly128kbps", "islamicnetwork": "ar.mahermuaiqly" },
+    { "id": "shatri", "name": "Abu Bakr Ash-Shatri", "name_ar": "أبو بكر الشاطري", "everyayah": "Abu_Bakr_Ash-Shaatree_128kbps", "islamicnetwork": "ar.shaatree" },
+    { "id": "hudhaify", "name": "Ali Al-Hudhaify", "name_ar": "علي الحذيفي", "everyayah": "Hudhaify_128kbps", "islamicnetwork": "ar.hudhaify" },
+    { "id": "ghamdi", "name": "Saad Al-Ghamdi", "name_ar": "سعد الغامدي", "everyayah": "Ghamadi_40kbps", "islamicnetwork": null }
+  ]
+}
