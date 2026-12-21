@@ -1,0 +1,26 @@
+{
+  "name": "quraning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quraning: Quran lernen mit Lehrer – Online-Unterricht, automatische Anwesenheit, Hifz, Erinnerungen, Player, Kalender",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "import-uebersetzung": "node --disable-warning=ExperimentalWarning scripts/import-uebersetzung.js",
+    "test": "node --disable-warning=ExperimentalWarning scripts/daten-test.js && node scripts/wiederholung-test.js && node --disable-warning=ExperimentalWarning scripts/smoke-test.js && node --disable-warning=ExperimentalWarning scripts/sicherheit-test.js",
+    "test:daten": "node --disable-warning=ExperimentalWarning scripts/daten-test.js",
+    "test:wiederholung": "node scripts/wiederholung-test.js",
+    "test:sicherheit": "node --disable-warning=ExperimentalWarning scripts/sicherheit-test.js",
+    "test:e2e": "node --disable-warning=ExperimentalWarning scripts/e2e.js"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/amiri-quran": "^5.3.1",
+    "express": "^5.1.0",
+    "web-push": "^3.6.7",
+    "ws": "^8.18.0"
+  }
+}
